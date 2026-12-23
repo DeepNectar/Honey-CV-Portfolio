@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Honey Patel | Portfolio</title>
+<style>
+    :root {
+        --primary: #0f2942;
+        --accent: #8b6f47;
+        --text: #334155;
+        --text-light: #64748b;
+        --bg: #f8fafc;
+        --white: #ffffff;
+        --border: #e2e8f0;
+        --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.025);
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        font-family: 'Helvetica Neue', Arial, sans-serif;
+        background-color: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        font-size: 16px;
+    }
+
+    h1, h2, h3, h4 {
+        font-family: 'Georgia', 'Times New Roman', serif;
+        color: var(--primary);
+        line-height: 1.2;
+    }
+
+    a {
+        text-decoration: none;
+        color: inherit;
+        transition: color 0.3s ease;
+    }
+
+    a:hover {
+        color: var(--accent);
+    }
+
+    /* Navigation */
+    nav {
+        position: sticky;
+        top: 0;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border);
+        z-index: 1000;
+        padding: 1rem 0;
+    }
+
+    .nav-container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 1.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .nav-logo {
+        font-family: 'Georgia', 'Times New Roman', serif;
+        font-size: 1.25rem;
+        font-weight: bold;
+        color: var(--primary);
+        letter-spacing: 1px;
+    }
+
+    .nav-links {
+        display: flex;
+        gap: 2rem;
+        list-style: none;
+    }
+
+    .nav-links a {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: var(--text);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .nav-links a:hover {
+        color: var(--accent);
+    }
+
+    /* Hero Section */
+    .hero {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 4rem 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 3rem;
+        min-height: 80vh;
+    }
+
+    .hero-content {
+        flex: 1;
+    }
+
+    .hero-greeting {
+        font-size: 1rem;
+        color: var(--accent);
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-bottom: 0.5rem;
+    }
+
+    .hero-name {
+        font-size: 3rem;
+        font-weight: bold;
+        color: var(--primary);
+        margin-bottom: 0.5rem;
+        letter-spacing: 1px;
+    }
+
+    .hero-title {
+        font-size: 1.25rem;
+        color: var(--text-light);
+        margin-bottom: 1.5rem;
+        font-weight: 400;
+    }
+
+    .hero-contact {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        margin-bottom: 2rem;
+        font-size: 0.95rem;
+        color: var(--text);
+    }
+
+    .hero-contact strong {
+        color: var(--primary);
+    }
+
+    .btn {
+        display: inline-block;
+        background-color: var(--primary);
+        color: var(--white);
+        padding: 0.75rem 1.5rem;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        transition: all 0.3s ease;
+        border: 2px solid var(--primary);
+        text-align: center;
+    }
+
+    .btn:hover {
+        background-color: transparent;
+        color: var(--primary);
+    }
+
+    .btn-outline {
+        background-color: transparent;
+        color: var(--primary);
+    }
+
+    .btn-outline:hover {
+        background-color: var(--primary);
+        color: var(--white);
+    }
+
+    .hero-image {
+        flex-shrink: 0;
+    }
+
+    /* Elegant Avatar Placeholder */
+    .avatar-placeholder {
+        width: 280px;
+        height: 340px;
+        border-radius: 12px;
+        border: 3px solid var(--primary);
+        box-shadow: var(--shadow-lg);
+        background: linear-gradient(135deg, #0f2942 0%, #1e4976 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Georgia', serif;
+        font-size: 5rem;
+        color: rgba(255, 255, 255, 0.9);
+        letter-spacing: 4px;
+        font-weight: bold;
+        text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+
+    /* Sections General */
+    section {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 4rem 1.5rem;
+    }
+
+    .section-title {
+        font-size: 1.75rem;
+        font-weight: bold;
+        color: var(--primary);
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        border-bottom: 2px solid var(--accent);
+        padding-bottom: 0.5rem;
+        margin-bottom: 2rem;
+        display: inline-block;
+    }
+
+    /* About / Summary */
+    .summary-text {
+        font-size: 1.1rem;
+        line-height: 1.8;
+        color: var(--text);
+        background: var(--white);
+        padding: 2rem;
+        border-radius: 8px;
+        box-shadow: var(--shadow);
+        border-left: 4px solid var(--accent);
+    }
+
+    /* Experience */
+    .experience-card {
+        background: var(--white);
+        padding: 2rem;
+        border-radius: 8px;
+        box-shadow: var(--shadow);
+        margin-bottom: 1.5rem;
+        border-left: 4px solid var(--primary);
+    }
+
+    .role-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-bottom: 0.5rem;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .role-title {
+        font-size: 1.25rem;
+        font-weight: bold;
+        color: var(--primary);
+        font-family: 'Georgia', 'Times New Roman', serif;
+    }
+
+    .role-company {
+        font-size: 1rem;
+        color: var(--accent);
+        font-weight: 600;
+        margin-bottom: 1rem;
+        display: block;
+    }
+
+    .role-date {
+        font-size: 0.9rem;
+        font-weight: bold;
+        color: var(--accent);
+        background: rgba(139, 111, 71, 0.1);
+        padding: 0.25rem 0.75rem;
+        border-radius: 20px;
+    }
+
+    .experience-card ul {
+        padding-left: 1.25rem;
+        color: var(--text);
+    }
+
+    .experience-card li {
+        margin-bottom: 0.5rem;
+        line-height: 1.6;
+    }
+
+    /* Education */
+    .info-card {
+        background: var(--white);
+        padding: 2rem;
+        border-radius: 8px;
+        box-shadow: var(--shadow);
+        border-left: 4px solid var(--accent);
+    }
+
+    .info-card h3 {
+        font-size: 1.25rem;
+        margin-bottom: 0.25rem;
+        color: var(--primary);
+    }
+
+    .info-card .institution {
+        color: var(--accent);
+        font-weight: 600;
+        font-size: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .info-card .details {
+        font-size: 0.95rem;
+        color: var(--text);
+        line-height: 1.6;
+    }
+
+    .info-card .details strong {
+        color: var(--primary);
+    }
+
+    /* Skills Grid */
+    .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .skill-item {
+        background: var(--white);
+        padding: 1.5rem;
+        border-radius: 8px;
+        box-shadow: var(--shadow);
+        transition: transform 0.3s ease;
+    }
+
+    .skill-item:hover {
+        transform: translateY(-3px);
+    }
+
+    .skill-label {
+        font-weight: bold;
+        color: var(--primary);
+        margin-bottom: 0.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .skill-label::before {
+        content: '';
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        background-color: var(--accent);
+        border-radius: 50%;
+    }
+
+    .skill-value {
+        color: var(--text);
+        font-size: 0.95rem;
+        line-height: 1.5;
+    }
+
+    /* Footer */
+    footer {
+        background-color: var(--primary);
+        color: rgba(255, 255, 255, 0.8);
+        padding: 3rem 1.5rem;
+        text-align: center;
+        margin-top: 4rem;
+    }
+
+    .footer-content {
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .declaration {
+        font-style: italic;
+        margin-bottom: 1.5rem;
+        font-size: 0.95rem;
+        line-height: 1.6;
+    }
+
+    .signature {
+        font-family: 'Georgia', 'Times New Roman', serif;
+        font-size: 1.25rem;
+        color: var(--white);
+        margin-top: 1rem;
+    }
+
+    .footer-bottom {
+        margin-top: 2rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        font-size: 0.85rem;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .hero {
+            flex-direction: column-reverse;
+            text-align: center;
+            gap: 2rem;
+            min-height: auto;
+            padding-top: 2rem;
+        }
+
+        .hero-name {
+            font-size: 2.25rem;
+        }
+
+        .hero-contact {
+            align-items: center;
+        }
+
+        .nav-links {
+            display: none;
+        }
+
+        .role-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .avatar-placeholder {
+            width: 200px;
+            height: 240px;
+            font-size: 3.5rem;
+        }
+    }
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+    <div class="nav-container">
+        <div class="nav-logo">HONEY PATEL</div>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#global">Global Footprint</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<header class="hero" id="home">
+    <div class="hero-content">
+        <div class="hero-greeting">Welcome to my portfolio</div>
+        <h1 class="hero-name">Honey Patel</h1>
+        <p class="hero-title">IT Staffing | Customer Service | Biotechnology Professional</p>
+        
+        <div class="hero-contact">
+            <span>📞 <strong>+91 9016989384</strong> | <strong>+971 58 893 8052</strong></span>
+            <span>✉️ hp8289986@gmail.com</span>
+            <span>🌐 Languages: English, Hindi, Gujarati</span>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 1rem; justify-content: flex-start;">
+            <a href="#experience" class="btn">View My Experience</a>
+            <a href="tel:+971588938052" class="btn btn-outline">Call Me</a>
+            <a href="mailto:hp8289986@gmail.com" class="btn btn-outline">Email Me</a>
+        </div>
+    </div>
+    <div class="hero-image">
+        <div class="avatar-placeholder">HP</div>
+    </div>
+</header>
+
+<!-- Professional Summary -->
+<section id="about">
+    <h2 class="section-title">Professional Summary</h2>
+    <p class="summary-text">
+        Results-driven professional with a diverse background spanning IT staffing recruitment, customer service, and a foundation in biotechnology. Proven ability to manage client relationships, negotiate placements, and deliver exceptional service in fast-paced environments. Trilingual communicator (English, Hindi, Gujarati) with strong interpersonal, organizational, and analytical skills.
+    </p>
+</section>
+
+<!-- Professional Experience -->
+<section id="experience">
+    <h2 class="section-title">Work Experience</h2>
+    
+    <div class="experience-card">
+        <div class="role-header">
+            <span class="role-title">Bench Sale Recruiter</span>
+            <span class="role-date">Sept 2025 – Nov 2025</span>
+        </div>
+        <span class="role-company">Helix Tech IT Services | Ahmedabad, India</span>
+        <ul>
+            <li>Actively marketed bench consultants and generated new vendor/client leads through targeted outreach.</li>
+            <li>Demonstrated strong negotiation and closing skills to secure placements efficiently and at competitive rates.</li>
+            <li>Maintained excellent verbal and written communication with clients, vendors, and consultants.</li>
+            <li>Applied knowledge of US staffing processes including visa types (H1B, OPT, CPT) and tax terms (W2, C2C, 1099) across multiple time zones.</li>
+            <li>Built and maintained strong professional networks with clients and vendor partners to drive long-term business relationships.</li>
+        </ul>
+    </div>
+
+    <div class="experience-card">
+        <div class="role-header">
+            <span class="role-title">Customer Service Representative</span>
+            <span class="role-date">Nov 2022 – Apr 2024</span>
+        </div>
+        <span class="role-company">Subway | Trenton, Ontario, Canada</span>
+        <ul>
+            <li>Welcomed customers, coordinated food and drink orders, and processed payments accurately and efficiently.</li>
+            <li>Maintained a positive, empathetic, and professional demeanor in all customer interactions.</li>
+            <li>Upheld optimal sanitation and safety standards in the work area at all times in compliance with health regulations.</li>
+            <li>Managed food order slips and executed cooking instructions as directed, including preparation of raw materials.</li>
+            <li>Monitored inventory levels and proactively communicated stock shortages to supervisors.</li>
+            <li>Collaborated effectively with colleagues and supervisors to ensure smooth daily operations.</li>
+        </ul>
+    </div>
+
+    <div class="experience-card">
+        <div class="role-header">
+            <span class="role-title">Customer Service Representative</span>
+            <span class="role-date">Sept 2021 – Apr 2024</span>
+        </div>
+        <span class="role-company">Tim Hortons | Belleville, Ontario, Canada</span>
+        <ul>
+            <li>Delivered prompt and courteous service by greeting customers and accurately processing food and beverage orders.</li>
+            <li>Consistently maintained workplace cleanliness and adhered to food safety standards.</li>
+            <li>Analyzed customer orders to ensure accuracy and efficiency throughout high-volume service periods.</li>
+            <li>Prepared raw ingredients and assisted in cooking duties as required.</li>
+            <li>Monitored inventory and reported supply needs to management in a timely manner.</li>
+            <li>Fostered positive working relationships with team members and supervisors.</li>
+        </ul>
+    </div>
+
+    <div class="experience-card">
+        <div class="role-header">
+            <span class="role-title">Customer Service Representative</span>
+            <span class="role-date">Dec 2021 – Nov 2022</span>
+        </div>
+        <span class="role-company">Pizza Hut | Kingston, Ontario, Canada</span>
+        <ul>
+            <li>Greeted and assisted customers with food and drink orders while ensuring accurate payment processing.</li>
+            <li>Maintained high standards of professionalism, empathy, and enthusiasm in all customer-facing interactions.</li>
+            <li>Ensured sanitation and safety standards were consistently met throughout the work area.</li>
+            <li>Managed food order slips and followed verbal cooking instructions with precision.</li>
+            <li>Communicated supply shortages to supervisors and coordinated effectively with the team.</li>
+        </ul>
+    </div>
+</section>
+
+<!-- Education -->
+<section id="education">
+    <h2 class="section-title">Education</h2>
+    <div class="info-card">
+        <h3>Biotechnologist Diploma</h3>
+        <div class="institution">Loyalist College | Ontario, Canada</div>
+        <div class="details">
+            <strong>Major:</strong> Biochemistry, Microbiology, Cell Biology, Excellent Communication Skills<br>
+            <strong>Minor:</strong> Organic Chemistry
+        </div>
+    </div>
+</section>
+
+<!-- Skills & Abilities -->
+<section id="skills">
+    <h2 class="section-title">Skills & Abilities</h2>
+    <div class="skills-grid">
+        <div class="skill-item">
+            <div class="skill-label">Computer Literacy</div>
+            <div class="skill-value">Proficient in Microsoft Office Suite (Word, Excel, PowerPoint, Outlook).</div>
+        </div>
+        <div class="skill-item">
+            <div class="skill-label">US Staffing Knowledge</div>
+            <div class="skill-value">Familiar with visa categories (H1B, OPT, CPT), tax structures (W2, C2C, 1099), and multi-time-zone coordination.</div>
+        </div>
+        <div class="skill-item">
+            <div class="skill-label">Core Competencies</div>
+            <div class="skill-value">Detail-oriented, enthusiastic team player with strong time management and organizational skills.</div>
+        </div>
+        <div class="skill-item">
+            <div class="skill-label">Interpersonal Skills</div>
+            <div class="skill-value">Strong relationship management, negotiation, and conflict resolution abilities.</div>
+        </div>
+    </div>
+</section>
+
+<!-- Global Footprint -->
+<section id="global">
+    <h2 class="section-title">Global Footprint & Languages</h2>
+    <div class="skills-grid">
+        <div class="skill-item">
+            <div class="skill-label">International Experience</div>
+            <div class="skill-value">Canada (Ontario) • India (Gujarat) • UAE</div>
+        </div>
+        <div class="skill-item">
+            <div class="skill-label">Languages Spoken</div>
+            <div class="skill-value">Trilingual — Fluent in English, Hindi, and Gujarati (spoken, read, and written).</div>
+        </div>
+        <div class="skill-item">
+            <div class="skill-label">Industry Expertise</div>
+            <div class="skill-value">IT Staffing & Recruitment • Food & Hospitality Services • Biotechnology</div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-content">
+        <p class="declaration">
+            <strong>Declaration:</strong> I hereby declare that all the information given above is true and correct to the best of my knowledge and belief.
+        </p>
+        <div class="signature">
+            Honey Patel
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Honey Patel. All rights reserved.
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>
