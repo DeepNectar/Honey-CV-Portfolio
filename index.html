@@ -192,25 +192,6 @@
         display: block;
     }
 
-    /* Elegant Avatar Placeholder */
-    .avatar-placeholder {
-        width: 280px;
-        height: 340px;
-        border-radius: 12px;
-        border: 3px solid var(--primary);
-        box-shadow: var(--shadow-lg);
-        background: linear-gradient(135deg, #0f2942 0%, #1e4976 100%);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-family: 'Georgia', serif;
-        font-size: 5rem;
-        color: rgba(255, 255, 255, 0.9);
-        letter-spacing: 4px;
-        font-weight: bold;
-        text-shadow: 0 2px 4px rgba(0,0,0,0.2);
-    }
-
     /* Sections General */
     section {
         max-width: 1100px;
@@ -295,35 +276,147 @@
         line-height: 1.6;
     }
 
-    /* Education */
-    .info-card {
+    /* ============================================ */
+    /* PROFESSIONAL EDUCATION TIMELINE SECTION      */
+    /* ============================================ */
+    .education-timeline {
+        position: relative;
+        padding-left: 2.5rem;
+    }
+
+    /* Vertical timeline line */
+    .education-timeline::before {
+        content: '';
+        position: absolute;
+        left: 0.75rem;
+        top: 0.5rem;
+        bottom: 0.5rem;
+        width: 2px;
+        background: linear-gradient(to bottom, var(--accent), var(--border));
+    }
+
+    .edu-item {
+        position: relative;
         background: var(--white);
-        padding: 2rem;
-        border-radius: 8px;
+        padding: 1.75rem 2rem;
+        border-radius: 10px;
         box-shadow: var(--shadow);
+        margin-bottom: 1.75rem;
         border-left: 4px solid var(--accent);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
 
-    .info-card h3 {
-        font-size: 1.25rem;
-        margin-bottom: 0.25rem;
+    .edu-item:hover {
+        transform: translateX(4px);
+        box-shadow: var(--shadow-lg);
+    }
+
+    .edu-item:last-child {
+        margin-bottom: 0;
+    }
+
+    /* Timeline dot */
+    .edu-item::before {
+        content: '';
+        position: absolute;
+        left: -2.15rem;
+        top: 2rem;
+        width: 14px;
+        height: 14px;
+        background: var(--white);
+        border: 3px solid var(--accent);
+        border-radius: 50%;
+        box-shadow: 0 0 0 3px rgba(139, 111, 71, 0.15);
+    }
+
+    /* "Currently Pursuing" badge for active education */
+    .edu-item.current::before {
+        background: var(--accent);
+        animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+        0%, 100% { box-shadow: 0 0 0 3px rgba(139, 111, 71, 0.15); }
+        50% { box-shadow: 0 0 0 6px rgba(139, 111, 71, 0.25); }
+    }
+
+    .edu-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .edu-degree {
+        font-size: 1.2rem;
+        font-weight: bold;
         color: var(--primary);
+        font-family: 'Georgia', 'Times New Roman', serif;
+        flex: 1;
+        min-width: 250px;
     }
 
-    .info-card .institution {
+    .edu-status {
+        display: inline-block;
+        font-size: 0.75rem;
+        font-weight: bold;
+        color: var(--white);
+        background: var(--accent);
+        padding: 0.25rem 0.75rem;
+        border-radius: 20px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .edu-status.completed {
+        background: var(--primary);
+    }
+
+    .edu-institution {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
         color: var(--accent);
         font-weight: 600;
         font-size: 1rem;
-        margin-bottom: 1rem;
+        margin-bottom: 0.75rem;
     }
 
-    .info-card .details {
+    .edu-institution::before {
+        content: '🎓';
+        font-size: 1.1rem;
+    }
+
+    .edu-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.25rem;
+        padding-top: 0.75rem;
+        border-top: 1px dashed var(--border);
+        font-size: 0.9rem;
+        color: var(--text);
+    }
+
+    .edu-meta-item {
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+    }
+
+    .edu-meta-item strong {
+        color: var(--primary);
+    }
+
+    .edu-details {
+        margin-top: 0.75rem;
         font-size: 0.95rem;
         color: var(--text);
         line-height: 1.6;
     }
 
-    .info-card .details strong {
+    .edu-details strong {
         color: var(--primary);
     }
 
@@ -432,15 +525,27 @@
             align-items: flex-start;
         }
 
-        .avatar-placeholder {
-            width: 200px;
-            height: 240px;
-            font-size: 3.5rem;
-        }
-
         .hero-photo {
             width: 200px;
             height: 240px;
+        }
+
+        .edu-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .edu-meta {
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .education-timeline {
+            padding-left: 2rem;
+        }
+
+        .edu-item::before {
+            left: -1.65rem;
         }
     }
 </style>
@@ -560,40 +665,55 @@
     </div>
 </section>
 
-<!-- Education -->
+<!-- Education (Professional Timeline Layout) -->
 <section id="education">
     <h2 class="section-title">Education</h2>
-    <div class="info-card">
-        <h3>Bachelor of Business Administration (Pursuing)</h3>
-        <div class="institution">Manipal University Jaipur | Rajasthan, India</div>
-        <div class="details">
-            <strong>Start:</strong> January 2027<br>
-            <strong>End:</strong> <br>
-            <strong>Major:</strong> <br>
-            <strong>Minor:</strong>
+    
+    <div class="education-timeline">
+        
+        <!-- 1. Most Recent / Currently Pursuing -->
+        <div class="edu-item current">
+            <div class="edu-header">
+                <div class="edu-degree">Bachelor of Business Administration (BBA)</div>
+                <span class="edu-status">Currently Pursuing</span>
+            </div>
+            <div class="edu-institution">Manipal University Jaipur, Rajasthan, India</div>
+            <div class="edu-meta">
+                <div class="edu-meta-item"><strong>Duration:</strong> January 2027 – Ongoing</div>
+                <div class="edu-meta-item"><strong>Major:</strong> Business Administration</div>
+            </div>
         </div>
-    </div>
-    <div class="info-card">
-        <h3>Higher Secondary Certificate Examination — 2020 (Science Stream)</h3>
-        <div class="institution">English Teaching School (ETS)</div>
-        <div class="details">
-            <strong>Board:</strong> Gujarat Secondary &amp; Higher Secondary Education Board, Gandhinagar<br>
-            <strong>Month &amp; Year of Exam:</strong> March 2020<br>
-            <strong>Subjects:</strong> English (F.L.), Physics, Chemistry, Biology, Computer — with practicals in Physics, Chemistry, Biology &amp; Computer<br>
-            <strong>Total Marks:</strong> 434 / 700<br>
-            <strong>Overall Grade:</strong> C1<br>
-            <strong>Result:</strong> E.Q.C.
+
+        <!-- 2. Diploma (Completed) -->
+        <div class="edu-item">
+            <div class="edu-header">
+                <div class="edu-degree">Diploma in Biotechnology</div>
+                <span class="edu-status completed">Completed</span>
+            </div>
+            <div class="edu-institution">Loyalist College, Ontario, Canada</div>
+            <div class="edu-meta">
+                <div class="edu-meta-item"><strong>Duration:</strong> September 2021 – April 2023</div>
+            </div>
+            <div class="edu-details">
+                <strong>Major Subjects:</strong> Biochemistry, Microbiology, Cell Biology, Excellent Communication Skills<br>
+                <strong>Minor Subject:</strong> Organic Chemistry
+            </div>
         </div>
-    </div>
-    <div class="info-card">
-        <h3>Biotechnologist Diploma</h3>
-        <div class="institution">Loyalist College | Ontario, Canada</div>
-        <div class="details">
-            <strong>Start:</strong> September 2021<br>
-            <strong>End:</strong> April 2023<br>
-            <strong>Major:</strong> Biochemistry, Microbiology, Cell Biology, Excellent Communication Skills<br>
-            <strong>Minor:</strong> Organic Chemistry
+
+        <!-- 3. Higher Secondary (Oldest) -->
+        <div class="edu-item">
+            <div class="edu-header">
+                <div class="edu-degree">Higher Secondary Certificate (HSC) — Science Stream</div>
+                <span class="edu-status completed">Completed</span>
+            </div>
+            <div class="edu-institution">Gujarat Secondary & Higher Secondary Education Board, Gandhinagar</div>
+            <div class="edu-meta">
+                <div class="edu-meta-item"><strong>Year of Examination:</strong> March 2020</div>
+                <div class="edu-meta-item"><strong>Overall Grade:</strong> C1</div>
+                <div class="edu-meta-item"><strong>Overall Percentile Rank:</strong> 69.95</div>
+            </div>
         </div>
+
     </div>
 </section>
 
